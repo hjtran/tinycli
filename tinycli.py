@@ -4,6 +4,7 @@ tinycli - A simple text statistics tool.
 
 Usage:
     tinycli count <file>
+    tinycli wordcount <file>
     tinycli reverse <file>
     tinycli upper <file>
 """
@@ -28,6 +29,11 @@ def upper_text(text):
     return text.upper()
 
 
+def word_count(text):
+    """Count the number of words in text."""
+    return len(text.split())
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -48,6 +54,8 @@ def main():
         print(f"Lines: {lines}")
         print(f"Words: {words}")
         print(f"Characters: {chars}")
+    elif command == 'wordcount':
+        print(word_count(text))
     elif command == 'reverse':
         print(reverse_text(text))
     elif command == 'upper':
