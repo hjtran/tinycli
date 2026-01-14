@@ -3,6 +3,7 @@
 tinycli - A simple text statistics tool.
 
 Usage:
+    tinycli hello
     tinycli count <file>
     tinycli reverse <file>
     tinycli upper <file>
@@ -28,12 +29,26 @@ def upper_text(text):
     return text.upper()
 
 
+def hello():
+    """Print Hello World."""
+    return "Hello World"
+
+
 def main():
-    if len(sys.argv) < 3:
+    if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
 
     command = sys.argv[1]
+
+    if command == 'hello':
+        print(hello())
+        return
+
+    if len(sys.argv) < 3:
+        print(__doc__)
+        sys.exit(1)
+
     filename = sys.argv[2]
 
     try:
