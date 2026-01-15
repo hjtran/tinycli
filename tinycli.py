@@ -6,6 +6,7 @@ Usage:
     tinycli count <file>
     tinycli reverse <file>
     tinycli upper <file>
+    tinycli lower <file>
 """
 import sys
 
@@ -26,6 +27,11 @@ def reverse_text(text):
 def upper_text(text):
     """Convert text to uppercase."""
     return text.upper()
+
+
+def lower_text(text):
+    """Convert text to lowercase."""
+    return text.lower()
 
 
 def main():
@@ -52,6 +58,8 @@ def main():
         print(reverse_text(text))
     elif command == 'upper':
         print(upper_text(text))
+    elif command == 'lower':
+        print(lower_text(text))
     else:
         print(f"Unknown command: {command}")
         sys.exit(1)
