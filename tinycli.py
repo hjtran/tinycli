@@ -6,6 +6,7 @@ Usage:
     tinycli count <file>
     tinycli reverse <file>
     tinycli upper <file>
+    tinycli hello
 """
 import sys
 
@@ -28,12 +29,27 @@ def upper_text(text):
     return text.upper()
 
 
+def hello_world():
+    """Return a hello world message."""
+    return "Hello, World!"
+
+
 def main():
-    if len(sys.argv) < 3:
+    if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
 
     command = sys.argv[1]
+
+    # Hello command doesn't need a file
+    if command == 'hello':
+        print(hello_world())
+        return
+
+    if len(sys.argv) < 3:
+        print(__doc__)
+        sys.exit(1)
+
     filename = sys.argv[2]
 
     try:
