@@ -1,5 +1,4 @@
 """Tests for tinycli."""
-import pytest
 from tinycli import count_stats, reverse_text, upper_text
 
 
@@ -26,3 +25,8 @@ def test_reverse_text():
 def test_upper_text():
     assert upper_text("hello") == "HELLO"
     assert upper_text("Hello World") == "HELLO WORLD"
+
+
+def test_hello_world():
+    from tinycli import hello_world
+    assert hello_world() == "Hello, World!"
