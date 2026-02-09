@@ -28,6 +28,11 @@ def upper_text(text):
     return text.upper()
 
 
+def hello_world():
+    """Return a hello world message."""
+    return "Hello, World!"
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
